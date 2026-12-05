@@ -1,59 +1,93 @@
-import { Geist } from "next/font/google";
-import { Geist_Mono } from "next/font/google"; // this works in Next.js 14+
 
 import "./globals.css";
 
-// Geist Sans
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-// Geist Mono
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-export const metadataBase = new URL("https://prachi-sable.vercel.app");
-
 export const metadata = {
-  title: "Prachi Sable – Portfolio",
-  description:
-    "Portfolio and resume of Prachi Sable: Software Engineer specializing in Frontend, React, Next.js and more.",
-  icons: {
-    icon: "/favicon.ico", // use relative path under /public
+  metadataBase: new URL("https://prachi-sable.vercel.app"),
+
+  title: {
+    default: "Prachi Sable | SOC Analyst & Cybersecurity Enthusiast",
+    template: "%s | Prachi Sable",
   },
+
+  description:
+    "Prachi Sable is a Software Engineer transitioning into Cybersecurity, focused on SOC operations, security monitoring, log analysis, network investigation and threat detection.",
+
+  applicationName: "Prachi Sable Portfolio",
+
+  keywords: [
+    "Prachi Sable",
+    "Prachi Sable portfolio",
+    "SOC Analyst",
+    "Junior SOC Analyst",
+    "Cybersecurity Analyst",
+    "Security Operations Center",
+    "SIEM",
+    "Log Analysis",
+    "Wireshark",
+    "Python Security Projects",
+    "Network Security",
+    "Threat Detection",
+    "Cybersecurity Projects",
+    "Software Engineer",
+  ],
+
+  authors: [{ name: "Prachi Sable" }],
+  creator: "Prachi Sable",
+  publisher: "Prachi Sable",
+
+  alternates: {
+    canonical: "/",
+  },
+
   openGraph: {
-    title: "Prachi Sable – Portfolio",
-    description:
-      "Portfolio and resume of Prachi Sable: Software Engineer specializing in Frontend, React, Next.js and more.",
-    url: "https://prachi-sable.vercel.app/",
+    type: "website",
+    locale: "en_IN",
+    url: "https://prachi-sable.vercel.app",
     siteName: "Prachi Sable Portfolio",
+    title: "Prachi Sable | SOC Analyst & Cybersecurity Enthusiast",
+    description:
+      "Explore Prachi Sable's cybersecurity projects, technical skills and professional journey toward Security Operations and SOC Analysis.",
     images: [
       {
-        url: "https://prachi-sable.vercel.app/prachi1.png",
-        width: 600,
-        height: 600,
-        alt: "Prachi Sable Portrait",
+        url: "/prachi.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "Prachi Sable - Cybersecurity Portfolio",
       },
     ],
-    locale: "en_US",
-    type: "website",
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "Prachi Sable – Portfolio",
+    title: "Prachi Sable | SOC Analyst & Cybersecurity Enthusiast",
     description:
-      "Portfolio and resume of Prachi Sable: Software Engineer specializing in Frontend, React, Next.js and more.",
-    images: ["/prachi1.png"],
+      "Cybersecurity portfolio featuring security projects, log analysis and network investigation.",
+    images: ["/prachi.jpeg"],
   },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#090b10",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="antialiased">{children}</body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   );
 }
