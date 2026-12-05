@@ -1,827 +1,528 @@
-"use client";
-import React, { useState } from "react";
-import { Download } from "lucide-react";
-import AnimatedProgressBar from "./AnimatedProgressBar";
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Github,
-  Linkedin,
-  ExternalLink,
-  User,
-  Briefcase,
-  GraduationCap,
-  Code,
-  Award,
-  Heart,
-} from "lucide-react";
-import { AiOutlineWhatsApp } from "react-icons/ai";
-export default function Portfolio() {
-  const [activeSection, setActiveSection] = useState("about");
+'use client';
 
-  const navItems = [
-    { id: "about", label: "About", icon: User },
-    { id: "experience", label: "Experience", icon: Briefcase },
-    { id: "projects", label: "Projects", icon: Code },
-    { id: "education", label: "Education", icon: GraduationCap },
-    { id: "skills", label: "Skills", icon: Award },
-    { id: "contact", label: "Contact", icon: Phone },
-  ];
+import { useState } from 'react';
 
-  const technicalSkills = [
-    { name: "React.js", level: 90 },
-    { name: "Next.js", level: 80 },
-    { name: "TailwindCss", level: 85 },
-    { name: "HTML", level: 90 },
-    { name: "CSS", level: 90 },
-    { name: "JavaScript", level: 80 },
-    { name: "Laravel", level: 50 },
-    { name: "MySQL", level: 50 },
-    { name: "PHP", level: 30 },
-  ];
+const projects = [
+  {
+    number: '01',
+    category: 'LOG ANALYSIS',
+    title: 'SSH Brute-Force Log Analyzer',
+    description:
+      'Built and tested a Python log-analysis project using sample Linux authentication logs to identify repeated failed SSH login attempts from the same IP address within a configurable time window. It also detects a successful SSH login following repeated failures and generates a CSV report.',
+    tools: ['Python', 'Linux auth.log', 'MITRE ATT&CK T1110'],
+    link: 'https://github.com/prachisable/ssh-bruteforce-log-analyzer',
+  },
+  {
+    number: '02',
+    category: 'NETWORK INVESTIGATION',
+    title: 'Email and PCAP Investigation',
+    description:
+      'Analysed a training PCAP in Wireshark and examined SMTP communication, email metadata, MIME content, message subject and attachment indicators. Findings are documented without treating the sample test message as confirmed phishing.',
+    tools: ['Wireshark', 'PCAP', 'SMTP', 'MIME'],
+    link: 'https://github.com/prachisable/email-pcap-investigation-wireshark',
+  },
+  {
+    number: '03',
+    category: 'WINDOWS SECURITY',
+    title: 'Windows Security Baseline Audit',
+    description:
+      'Created and ran a read-only PowerShell audit to review Windows Firewall profiles, Microsoft Defender status, Windows Update service, UAC configuration, Remote Desktop setting and Guest account status. Generated a CSV report with PASS / WARNING / ERROR results.',
+    tools: ['PowerShell', 'Windows Security', 'CSV Reporting'],
+    link: 'https://github.com/prachisable/windows-security-baseline-audit',
+  },
+];
 
-  const projects = [
-    {
-      title: "Secured Self Distributive System Using Cloud Computing",
-      tech: "Java, NetBeans 7.2.1, MySQL",
-      description:
-        "An efficient and fine-grained data access control scheme with privacy-preserving policy for big data management.",
-      features: [
-        "Provides security to data",
-        "Easy document management",
-        "Covers large geographical areas",
-        "Efficient data processing",
-      ],
-    },
-    {
-      title: "Text Summarization using NLP Technology",
-      tech: "Python, HTML, CSS, Flask",
-      description:
-        "Automatic text summarization tool that distills important information from source texts using NLP techniques.",
-      features: [
-        "Natural language processing implementation",
-        "Extractive-based summarization model",
-        "Single document processing",
-        "Reduces reading time significantly",
-      ],
-    },
-  ];
+const skillGroups = [
+  {
+    number: '01',
+    title: 'SOC & Cybersecurity',
+    items: [
+      'SOC fundamentals',
+      'Security monitoring',
+      'SIEM concepts',
+      'Log analysis',
+      'Incident response fundamentals',
+      'Phishing awareness',
+      'MITRE ATT&CK fundamentals',
+      'Vulnerability assessment',
+    ],
+  },
+  {
+    number: '02',
+    title: 'Networking & Operating Systems',
+    items: [
+      'TCP/IP',
+      'DNS',
+      'HTTP / HTTPS',
+      'Firewalls',
+      'Linux fundamentals',
+      'Windows security logs',
+      'SMTP',
+    ],
+  },
+  {
+    number: '03',
+    title: 'Security Tools & Scripting',
+    items: [
+      'Wireshark',
+      'PowerShell',
+      'Python (basic)',
+      'Splunk (fundamentals)',
+      'Git',
+      'GitHub',
+    ],
+  },
+  {
+    number: '04',
+    title: 'Development & Compliance',
+    items: [
+      'Java',
+      'JavaScript',
+      'React.js',
+      'Next.js',
+      'Laravel',
+      'HTML & CSS',
+      'Tailwind CSS',
+      'SQL / MySQL',
+      'Project compliance management',
+    ],
+  },
+];
 
-  // Smooth scroll to section & highlight nav
-  const handleNavClick = (id) => {
-    setActiveSection(id);
-    const section = document.getElementById(id);
-    if (section) {
-      section.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
-  };
+const experience = [
+  {
+    period: 'DEC 2025 — PRESENT',
+    role: 'Associate',
+    company: 'Wipro Limited',
+    detail: 'Working in project compliance management.',
+  },
+  {
+    period: 'JUN 2024 — SEP 2025',
+    role: 'Software Engineer',
+    company: 'Sai Ashirwad Informatia',
+    detail:
+      'Built 10+ responsive web applications using React.js, Next.js, Tailwind CSS and Laravel.',
+  },
+  {
+    period: 'JUN 2023 — MAY 2024',
+    role: 'Computer Science Lab Instructor',
+    company: 'PACE Junior Science College',
+    detail:
+      'Supported computer science laboratory sessions and student learning.',
+  },
+  {
+    period: 'JAN 2020 — FEB 2020',
+    role: 'Web Development Intern',
+    company: '3 Star IT Solution, Satara',
+    detail: 'Designed website front pages using HTML and CSS.',
+  },
+];
+
+const academicProjects = [
+  {
+    title: 'Secured Self-Distributive System Using Cloud Computing',
+    detail:
+      'Academic project using Java, NetBeans and MySQL, focused on secure data access and privacy-preserving access-control concepts.',
+  },
+  {
+    title: 'Text Summarization Using NLP Technology',
+    detail:
+      'Academic project using Python, Flask, HTML and CSS, focused on extractive single-document text summarization.',
+  },
+];
+
+const navigation = [
+  ['home', 'Home'],
+  ['profile', 'Profile'],
+  ['skills', 'Skills'],
+  ['projects', 'Projects'],
+  ['experience', 'Experience'],
+  ['education', 'Education'],
+  ['contact', 'Contact'],
+];
+
+export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [filter, setFilter] = useState('ALL');
+
+  const visibleProjects =
+    filter === 'ALL'
+      ? projects
+      : projects.filter((project) => project.category === filter);
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <div>
-      {/* Global styles for shining animation and color */}
-      <style jsx global>{`
-        :root {
-          --custom-blue: #4d88f7;
-          --custom-blue-light: #4d88f7;
-        }
-        @keyframes shine {
-          0% {
-            background-position: -200% 0;
-          }
-          100% {
-            background-position: 200% 0;
-          }
-        }
-        .animate-shine {
-          background: linear-gradient(
-            270deg,
-            var(--custom-blue),
-            var(--custom-blue-light),
-            var(--custom-blue),
-            var(--custom-blue-light),
-            var(--custom-blue)
-          );
-          background-size: 400% 400%;
-          animation: shine 6s ease infinite;
-        }
-        .bg-custom-blue {
-          background-color: var(--custom-blue) !important;
-        }
-        .text-custom-blue {
-          color: var(--custom-blue) !important;
-        }
-        .border-custom-blue {
-          border-color: var(--custom-blue) !important;
-        }
-        .hover\\:bg-custom-blue:hover {
-          background-color: var(--custom-blue) !important;
-        }
-      `}</style>
+    <main>
+      <header className="topbar">
+        <a className="wordmark" href="#home" onClick={closeMenu}>
+          PS<span>.</span>
+        </a>
 
-      <div className="min-h-screen bg-black font-sans text-white scroll-smooth">
-        {/* Header / Navigation */}
-        <nav className="fixed top-0 w-full bg-gray-900 bg-opacity-95 backdrop-blur-md z-50 border-b border-gray-700">
-          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-            <div className="flex justify-between items-center py-5">
-              <button
-                onClick={() => {
-                  const hero = document.getElementById("hero-section");
-                  if (hero)
-                    hero.scrollIntoView({ behavior: "smooth", block: "start" });
-                  setActiveSection("about"); // optional: set active nav to hero/about section
-                }}
-                className="text-3xl font-extrabold tracking-wide select-none cursor-pointer bg-transparent border-none p-0"
-                aria-label="Scroll to top"
-              >
-                Prachi Sable
-              </button>
-              <div className="hidden lg:flex space-x-4 font-medium text-gray-300">
-                {navItems.map((item) => {
-                  const Icon = item.icon;
-                  const isActive = activeSection === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      onClick={() => handleNavClick(item.id)}
-                      className={`inline-flex items-center space-x-2 px-4 py-2 rounded-lg transition duration-300 focus:outline-none ${
-                        isActive
-                          ? "bg-custom-blue text-white shadow-lg scale-105"
-                          : "hover:bg-gray-700 hover:text-white"
-                      }`}
-                      aria-current={isActive ? "page" : undefined}
-                    >
-                      <Icon size={20} />
-                      <span>{item.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
+        <button
+          className="menu-toggle"
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
+          aria-label="Toggle navigation"
+        >
+          {menuOpen ? 'CLOSE' : 'MENU'}
+        </button>
+
+        <nav className={menuOpen ? 'nav-links nav-open' : 'nav-links'}>
+          {navigation.map(([id, label]) => (
+            <a key={id} href={`#${id}`} onClick={closeMenu}>
+              {label}
+            </a>
+          ))}
         </nav>
 
-        {/* Hero Section (also About) */}
-        <section
-          id="hero-section"
-          className="relative min-h-screen max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center text-white overflow-hidden"
-        >
-          {/* Shiny background effect */}
-          <div
-            className="animate-shine absolute inset-0 opacity-10 -z-10 rounded-xl"
-            aria-hidden="true"
-          />
+        <a className="topbar-cta" href="mailto:sabaleprachi16@gmail.com">
+          CONTACT <span>↗</span>
+        </a>
+      </header>
 
-          {/* Left Column */}
-          <div className="flex flex-col items-center lg:items-start space-y-4 lg:space-y-8 relative z-10 ">
-            <div className="bg-white rounded-full w-54 h-54 shadow-xl flex items-center justify-center overflow-hidden my-4 lg:my-3">
-              <img
-                src="/prachi1.png"
-                alt="Prachi Sable"
-                className="w-full h-full object-cover object-top"
-              />
-            </div>
-
-            <h1 className="text-4xl lg:text-6xl font-bold tracking-tight drop-shadow-md text-white">
-              Prachi Sable
-            </h1>
-            <p className="text-xl font-semibold drop-shadow-sm text-custom-blue">
-              Software Engineer
-            </p>
-            <div className="flex space-x-8 mt-4">
-              <a
-                href="https://github.com/prachisable/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-gray-800 p-4 rounded-full border border-white hover:border-blue-600 transition transform hover:scale-110"
-                aria-label="GitHub"
-              >
-                <Github size={32} className="text-custom-blue" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/prachi-sabale-8b07901b9/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-gray-800 p-4 rounded-full border border-white hover:border-blue-600 transition transform hover:scale-110"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={32} className="text-custom-blue" />
-              </a>
+      <section className="hero page-shell" id="home">
+        <div className="hero-grid" aria-hidden="true" />
+        <div className="hero-copy">
+          <div className="eyebrow">
+            <span className="live-dot" />
+            CYBERSECURITY / PROFESSIONAL PORTFOLIO
+          </div>
+          <p className="hero-kicker">
+            PRACTICAL LEARNING. SECURITY-FOCUSED THINKING.
+          </p>
+          <h1>
+            Prachi
+            <br />
+            <span>Sable.</span>
+          </h1>
+          <div className="hero-role">
+            <span className="role-index">01</span>
+            <div>
+              <strong>SOC ANALYST (L1)</strong>
+              <p>Cybersecurity · Security Compliance</p>
             </div>
           </div>
-
-          {/* Right Column */}
-          {/* Right Column */}
-
-          <div className="text-gray-300 max-w-xl mx-auto lg:mx-0 relative z-10 text-center lg:text-left">
-            <h2 className="text-3xl font-extrabold mb-6 text-white tracking-wide">
-              Objective
-            </h2>
-            <p className="text-lg leading-relaxed tracking-wide mb-4">
-              Eager to embrace challenging roles within the IT sector that
-              faster professional growth and innovation. Committed to
-              continuously expanding my technical expertise and making
-              meaningful contributions to organizational success through
-              collaboration and dedication.
-            </p>
-
-            {/* Buttons container with gap */}
-            <div className="mt-8 flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
-              {/* Download Resume Button */}
-              <a
-                href="/resume-prachisable.pdf"
-                download
-                className="inline-flex items-center justify-center bg-blue-600 hover-bg-custom-blue text-white font-semibold px-6 py-3 rounded-lg shadow-lg transition"
-                aria-label="Download Resume"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Download className="mr-2 h-5 w-5" />
-                Download Resume
-              </a>
-
-              {/* WhatsApp Connect Button */}
-              <a
-                href="https://wa.me/9309408498?text=Hello%20Prachi"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex justify-center items-center bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 rounded-lg shadow-lg transition space-x-2 w-full sm:w-auto"
-                aria-label="Connect on WhatsApp"
-              >
-                <AiOutlineWhatsApp size={24} />
-                <span>Let&apos;s Connect</span>
-              </a>
-            </div>
+          <p className="hero-summary">
+            Computer Science Engineering graduate targeting an entry-level L1
+            SOC Analyst / Cybersecurity Analyst role. Currently working as an
+            Associate in project compliance management at Wipro.
+          </p>
+          <div className="hero-actions">
+            <a className="button-primary" href="#projects">
+              EXPLORE SECURITY PROJECTS <span>↗</span>
+            </a>
+            <a className="button-secondary" href="#profile">
+              ABOUT ME <span>↓</span>
+            </a>
           </div>
-        </section>
-
-        {/* About Section (with detail) */}
-        <section
-          id="about"
-          className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20 text-gray-300"
-        >
-          <h2 className="text-4xl font-extrabold text-custom-blue mb-10 border-b-4 border-white pb-3 tracking-wide">
-            About Me
-          </h2>
-          <div className="grid md:grid-cols-2 gap-12">
-            <div className="bg-gray-900 p-10 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
-              <h3 className="text-2xl font-semibold text-white mb-6 tracking-wide">
-                Professional Profile
-              </h3>
-              <p className="text-gray-300 leading-relaxed mb-8">
-                I am a motivated Software Engineer with excellent communication
-                and analytical skills. As an energetic team player, I
-                demonstrate proficiency in learning new tools and adapting to
-                challenging business environments.
-              </p>
-              <div className="space-y-3 font-medium text-gray-400">
-                <p>
-                  <span className="text-custom-blue font-bold">
-                    Date of Birth:
-                  </span>{" "}
-                  April 04, 2000
-                </p>
-                <p>
-                  <span className="text-custom-blue font-bold">
-                    Nationality:
-                  </span>{" "}
-                  Indian
-                </p>
-                <p>
-                  <span className="text-custom-blue font-bold">Languages:</span>{" "}
-                  English, Marathi, Hindi
-                </p>
-                <p>
-                  <span className="text-custom-blue font-bold">Status:</span>{" "}
-                  Unmarried
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-gray-900 p-10 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
-              <h3 className="text-2xl font-semibold text-white mb-6 tracking-wide">
-                Personal Skills
-              </h3>
-              <ul className="space-y-5 font-medium list-disc list-inside text-gray-400">
-                <li>Excellent communication skills and team building</li>
-                <li>Self-awareness and continuous learning</li>
-                <li>Leadership and team management</li>
-              </ul>
-
-              <h4 className="text-xl font-semibold text-white mt-10 mb-4 tracking-wide">
-                Interests
-              </h4>
-              <div className="flex flex-wrap gap-3">
-                {[
-                  "New Technologies",
-                  "Outdoor Games",
-                  "Traveling",
-                  "Cultural Exploration",
-                ].map((interest) => (
-                  <span
-                    key={interest}
-                    className="bg-blue-800 text-blue-400 px-4 py-1 rounded-full font-semibold text-sm"
-                  >
-                    {interest}
-                  </span>
-                ))}
-              </div>
-            </div>
+          <div className="hero-meta">
+            <span>MAHARASHTRA, INDIA</span>
+            <span>PYTHON / WIRESHARK / POWERSHELL</span>
           </div>
-        </section>
-
-        {/* Experience Section */}
-        <section
-          id="experience"
-          className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20 text-gray-300"
-        >
-          <h2 className="text-4xl font-extrabold text-custom-blue mb-10 border-b-4 border-white pb-3 tracking-wide">
-            Experience
-          </h2>
-          <div className="space-y-10">
-            <article className="bg-gray-900 p-10 rounded-2xl shadow-lg border-l-8 border-white hover:shadow-2xl transition-shadow duration-300 relative">
-              <header className="flex flex-col md:flex-row md:justify-between md:items-center mb-5">
-                <div>
-                  <h3 className="text-2xl font-semibold text-white">
-                    Software Engineer
-                  </h3>
-                  <p className="text-custom-blue font-semibold">
-                    Sai Ashirwad Informatia
-                  </p>
-                </div>
-                <span className="badge bg-blue-700 text-white font-semibold px-4 py-1 rounded-full text-sm ml-0 md:ml-4 mt-3 md:mt-0">
-                  Current
-                </span>
-              </header>
-              <p className="text-gray-300 leading-relaxed mb-5">
-                Utilizing skills in React, Next.js, Tailwind CSS and Laravel to
-                develop innovative solutions.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                {["React.js", "Next.js", "Tailwind CSS", "Laravel"].map(
-                  (tech) => (
-                    <span
-                      key={tech}
-                      className="bg-blue-800 text-blue-400 rounded-full px-4 py-1 font-semibold text-sm"
-                    >
-                      {tech}
-                    </span>
-                  )
-                )}
-              </div>
-            </article>
-
-            <article className="bg-gray-900 p-10 rounded-2xl shadow-lg border-l-8 border-gray-700 hover:shadow-xl transition-shadow duration-300">
-              <header className="flex flex-col md:flex-row md:justify-between md:items-center mb-5">
-                <div>
-                  <h3 className="text-2xl font-semibold text-white">
-                    CS Lab Instructor
-                  </h3>
-                  <p className="text-custom-blue font-semibold">
-                    PACE Junior Science College
-                  </p>
-                </div>
-                <span className="badge bg-gray-700 text-gray-400 font-semibold px-4 py-1 rounded-full text-sm ml-0 md:ml-4 mt-3 md:mt-0">
-                  1 Year
-                </span>
-              </header>
-              <p className="text-gray-300 leading-relaxed">
-                Provided computer science education and lab instruction to
-                junior college students.
-              </p>
-            </article>
-
-            <article className="bg-gray-900 p-10 rounded-2xl shadow-lg border-l-8 border-gray-700 hover:shadow-xl transition-shadow duration-300">
-              <h3 className="text-2xl font-semibold text-white mb-4">
-                Internship Experience
-              </h3>
-              <div className="space-y-6">
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-300 font-semibold">
-                    Web Development Internship
-                  </span>
-                  <span className="text-gray-400 text-sm">5 Months</span>
-                </div>
-                <p className="text-gray-300 text-sm">HTML, CSS, JavaScript</p>
-
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-300 font-semibold">
-                    Web Development Internship
-                  </span>
-                  <span className="text-gray-400 text-sm">1 Month</span>
-                </div>
-                <p className="text-gray-300 text-sm">HTML, CSS</p>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        {/* Projects Section */}
-        <section
-          id="projects"
-          className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20 text-gray-300"
-        >
-          <h2 className="text-4xl font-extrabold text-custom-blue mb-10 border-b-4 border-white pb-3 tracking-wide">
-            Projects
-          </h2>
-          <div className="grid gap-10 md:grid-cols-2">
-            {projects.map((project, index) => (
-              <article
-                key={index}
-                className="bg-gray-900 p-10 rounded-3xl shadow-lg hover:shadow-2xl transition-shadow duration-500 cursor-pointer transform hover:-translate-y-1"
-              >
-                <div className="flex items-center justify-between mb-5">
-                  <h3 className="text-2xl font-semibold text-white">
-                    {project.title}
-                  </h3>
-                  <ExternalLink
-                    className="text-blue-400 hover:text-blue-300 transition-colors"
-                    size={22}
-                    aria-label="External project link"
-                  />
-                </div>
-                <p className="text-blue-400 font-semibold mb-5">
-                  {project.tech}
-                </p>
-                <p className="text-gray-300 mb-7 leading-relaxed">
-                  {project.description}
-                </p>
-                <h4 className="font-semibold text-white mb-4">Key Features:</h4>
-                <ul className="grid md:grid-cols-1 gap-3 list-none">
-                  {project.features.map((feature, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-center space-x-3 text-gray-300 text-sm"
-                    >
-                      <div className="w-3 h-3 bg-blue-700 rounded-full shrink-0" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Education Section */}
-        <section
-          id="education"
-          className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20 text-gray-300"
-        >
-          <h2 className="text-4xl font-extrabold text-custom-blue mb-10 border-b-4 border-white pb-3 tracking-wide">
-            Education & Achievements
-          </h2>
-          <div className="space-y-10">
-            <div className="bg-gray-900 p-10 rounded-3xl shadow-lg hover:shadow-2xl transition-shadow duration-300 relative">
-              <h3 className="text-2xl font-semibold text-white mb-3">
-                B.Tech in Computer Science Engineering
-              </h3>
-              <p className="text-blue-400 font-semibold mb-3">2019 - 2022</p>
-              <p className="text-gray-300 mb-6">First Class With Distinction</p>
-              <div className="bg-blue-900 border-l-6 border-blue-600 p-5 rounded-xl">
-                <p className="text-white font-bold text-lg select-none">
-                  🏆 First Class With Distinction
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-gray-900 p-10 rounded-3xl shadow-lg hover:shadow-2xl transition-shadow duration-300 relative">
-              <h3 className="text-2xl font-semibold text-white mb-3">
-                Diploma in Computer Engineering
-              </h3>
-              <p className="text-blue-400 font-semibold mb-3">2017 - 2019</p>
-              <p className="text-gray-300 mb-6">First Class With Distinction</p>
-              <div className="bg-blue-900 border-l-6 border-blue-600 p-5 rounded-xl">
-                <p className="text-white font-bold text-lg select-none">
-                  🏆 First Class With Distinction
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-gray-900 p-10 rounded-3xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
-              <h3 className="text-2xl font-semibold text-white mb-8">
-                Achievements & Certifications
-              </h3>
-              <div className="grid md:grid-cols-2 gap-12">
-                <div>
-                  <h4 className="font-semibold text-gray-400 mb-6">
-                    Academic Achievements
-                  </h4>
-                  <ul className="space-y-4 font-medium text-gray-300">
-                    {[
-                      "Inter School Drawing Competition",
-                      "Inter School Speech Competition",
-                      "School General Knowledge Competition Winner",
-                    ].map((ach, i) => (
-                      <li key={i} className="flex items-center space-x-3">
-                        <Award className="text-yellow-400" size={18} />
-                        <span>{ach}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold text-gray-400 mb-6">
-                    Online Certifications
-                  </h4>
-                  <ul className="space-y-4 font-medium text-gray-300">
-                    {[
-                      { text: "React.js Course (Udemy)", color: "bg-blue-600" },
-                      { text: "HTML & Machine Learning", color: "bg-blue-600" },
-                      {
-                        text: "C++ and Java Fundamentals",
-                        color: "bg-blue-600",
-                      },
-                    ].map(({ text, color }, i) => (
-                      <li key={i} className="flex items-center space-x-3">
-                        <div
-                          className={`${color} w-3 h-3 rounded-full shrink-0`}
-                        />
-                        <span>{text}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Skills Section */}
-        <section
-          id="skills"
-          className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20 text-gray-300"
-        >
-          <h2 className="text-4xl font-extrabold text-custom-blue mb-10 border-b-4 border-white pb-3 tracking-wide">
-            Technical Skills
-          </h2>
-          <div className="bg-gray-900 p-10 rounded-3xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
-            <div className="grid md:grid-cols-2 gap-12">
-              {technicalSkills.map((skill, index) => (
-                <div key={index}>
-                  <div className="flex justify-between items-center mb-3 font-semibold tracking-wide text-white">
-                    <span>{skill.name}</span>
-                    <span className="text-custom-blue font-extrabold">
-                      {skill.level}%
-                    </span>
-                  </div>
-                  <AnimatedProgressBar level={skill.level} />
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-12 pt-8 border-t border-gray-700">
-              <h3 className="text-2xl font-semibold text-white tracking-wide mb-6">
-                Additional Technologies
-              </h3>
-              <div className="flex flex-wrap gap-5 text-white">
-                {[
-                  "Git/GitHub",
-                  "Responsive Design",
-                  "RESTful APIs",
-                  "Database Design",
-                  "Agile Methodology",
-                  "Team Leadership",
-                ].map((tech) => (
-                  <span
-                    key={tech}
-                    className="bg-custom-blue px-5 py-2 rounded-2xl font-semibold cursor-default"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-        {/* Contact Section */}
-        <section
-          id="contact"
-          className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20 text-gray-300"
-        >
-          <h2 className="text-4xl font-extrabold text-custom-blue mb-10 border-b-4 border-white pb-3 tracking-wide">
-            Contact Me
-          </h2>
-
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              // handle WhatsApp message send
-              const formData = new FormData(e.target);
-              const name = formData.get("name");
-              const company = formData.get("company");
-              const role = formData.get("role");
-              const location = formData.get("location");
-              const message = formData.get("message");
-
-              const whatsappMessage = `Name: ${name}%0ACompany: ${company}%0ARole: ${role}%0ALocation: ${location}%0AMessage: ${message}`;
-              const whatsappNumber = "919309408498"; // replace with your number
-
-              // Open WhatsApp chat in new tab with prefilled message
-              window.open(
-                `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`,
-                "_blank"
-              );
-            }}
-            className="max-w-3xl mx-auto bg-gray-900 rounded-3xl shadow-lg p-8 sm:p-12"
-          >
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block mb-2 font-semibold text-white"
-                >
-                  Name *
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  placeholder="Your Name"
-                  className="w-full rounded-md border border-gray-700 bg-gray-800 px-4 py-3 text-white focus:border-custom-blue focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="company"
-                  className="block mb-2 font-semibold text-white"
-                >
-                  Company Name
-                </label>
-                <input
-                  type="text"
-                  id="company"
-                  name="company"
-                  placeholder="Company (optional)"
-                  className="w-full rounded-md border border-gray-700 bg-gray-800 px-4 py-3 text-white focus:border-custom-blue focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="role"
-                  className="block mb-2 font-semibold text-white"
-                >
-                  Role *
-                </label>
-                <select
-                  id="role"
-                  name="role"
-                  required
-                  className="w-full rounded-md border border-2 border-gray-700 bg-gray-800 px-4 py-3 text-white focus:border-custom-blue focus:outline-none"
-                  defaultValue=""
-                >
-                  <option value="" disabled>
-                    Select role u want to hire for
-                  </option>
-                  <option>Software Engineer</option>
-                  <option>Frontend Engineer</option>
-                  <option>Full Stack Developer</option>
-                  <option>Freelancer</option>
-                  <option>Others</option>
-                </select>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="location"
-                  className="block mb-2 font-semibold text-white"
-                >
-                  Location *
-                </label>
-                <input
-                  type="text"
-                  id="location"
-                  name="location"
-                  required
-                  placeholder="City, Country"
-                  className="w-full rounded-md border border-gray-700 bg-gray-800 px-4 py-3 text-white focus:border-custom-blue focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="mt-6">
-              <label
-                htmlFor="message"
-                className="block mb-2 font-semibold text-white"
-              >
-                Message
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                rows="4"
-                placeholder="Write your message here..."
-                className="w-full resize-none rounded-md border border-gray-700 bg-gray-800 px-4 py-3 text-white focus:border-custom-blue focus:outline-none"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="mt-8 w-full rounded-lg bg-custom-blue px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-blue-700 sm:w-auto"
-              aria-label="Send message via WhatsApp"
-            >
-              Connect
-            </button>
-          </form>
-        </section>
-
-        {/* Footer */}
-        <footer className="bg-gray-900 text-gray-400 py-14 mt-16 text-center">
-          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-            <h3 className="text-3xl font-extrabold mb-6 tracking-wide select-none">
-              Let’s Connect
-            </h3>
-            <p className="text-gray-400 mb-10 max-w-2xl mx-auto tracking-wide leading-relaxed">
-              I am always interested in hearing about new opportunities and
-              interesting projects.
-            </p>
-
-            <div className="flex flex-col sm:flex-row sm:justify-center sm:space-x-10 space-y-6 sm:space-y-0 mb-10">
-              <a
-                href="mailto:sabaleprachi16@gmail.com"
-                className="flex items-center justify-center space-x-3 bg-gray-800 px-8 py-4 rounded-xl shadow-inner hover:bg-gray-700 transition focus:outline-none focus:ring-4 focus:ring-blue-600"
-                aria-label="Email me"
-              >
-                <Mail size={24} className="text-blue-400" />
-                <span className="font-semibold tracking-wide text-white">
-                  Email Me
-                </span>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/prachi-sabale-8b07901b9"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center space-x-3 bg-gray-800 px-8 py-4 rounded-xl shadow-inner hover:bg-gray-700 transition focus:outline-none focus:ring-4 focus:ring-blue-600"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={24} className="text-blue-400" />
-                <span className="font-semibold tracking-wide text-white">
-                  LinkedIn
-                </span>
-              </a>
-              <a
-                href="https://github.com/prachisable/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center space-x-3 bg-gray-800 px-8 py-4 rounded-xl shadow-inner hover:bg-gray-700 transition focus:outline-none focus:ring-4 focus:ring-blue-600"
-                aria-label="GitHub"
-              >
-                <Github size={24} className="text-blue-400" />
-                <span className="font-semibold tracking-wide text-white">
-                  GitHub
-                </span>
-              </a>
-            </div>
-
-            <div className="border-t border-gray-800 pt-8">
-              <p className="text-gray-500 text-sm tracking-wide select-none flex flex-col sm:flex-row sm:justify-center sm:items-center gap-2">
-                &copy; 2025. All Rights Reserved. |
-                <span className="inline-flex items-center justify-center ">
-                  Made with{" "}
-                  <Heart
-                    className="mx-1 inline-block text-red-500"
-                    size={18}
-                    fill="currentColor"
-                    aria-hidden="true"
-                  />{" "}
-                  | Designed and Code by Prachi
-                </span>
-              </p>
-            </div>
-          </div>
-        </footer>
-
-        {/* Mobile Navigation */}
-        <div className="fixed bottom-6 left-6 right-6 lg:hidden z-50">
-          <nav className="bg-gray-800 rounded-full shadow-lg border border-white px-2 py-2 flex justify-around text-gray-400">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeSection === item.id;
-              return (
-                <button
-                  key={item.id}
-                  aria-label={item.label}
-                  onClick={() => handleNavClick(item.id)}
-                  className={`p-3 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-600 transition ${
-                    isActive
-                      ? "bg-blue-700 text-white shadow-lg"
-                      : "hover:bg-gray-700"
-                  }`}
-                >
-                  <Icon size={24} />
-                </button>
-              );
-            })}
-          </nav>
         </div>
-      </div>
-    </div>
+
+        <aside className="hero-panel" aria-label="Portfolio overview">
+          <div className="panel-topline">
+            <span>PROFILE SNAPSHOT</span>
+            <span className="panel-status">● ACTIVE</span>
+          </div>
+          <div className="monogram">
+            PS<span>.</span>
+          </div>
+          <p className="panel-name">PRACHI SABLE</p>
+          <p className="panel-role">SOC ANALYST (L1) · CYBERSECURITY</p>
+          <div className="panel-rule" />
+          <div className="panel-row">
+            <span>FOCUS</span>
+            <strong>Security Operations</strong>
+          </div>
+          <div className="panel-row">
+            <span>HANDS-ON PROJECTS</span>
+            <strong>03</strong>
+          </div>
+          <div className="panel-row">
+            <span>EDUCATION</span>
+            <strong>B.Tech · CSE</strong>
+          </div>
+          <div className="panel-footer">
+            <span>LOG ANALYSIS</span>
+            <span>NETWORK TRAFFIC</span>
+            <span>WINDOWS AUDIT</span>
+          </div>
+        </aside>
+
+        <div className="hero-bottomline">
+          <span>PORTFOLIO / 2026</span>
+          <a href="#profile">SCROLL TO EXPLORE ↓</a>
+        </div>
+      </section>
+
+      <section className="profile-section section page-shell" id="profile">
+        <div className="section-label">
+          <span>01 / PROFILE</span>
+          <i />
+          <span>BACKGROUND & DIRECTION</span>
+        </div>
+        <div className="profile-layout">
+          <div>
+            <p className="overline">ABOUT ME</p>
+            <h2>
+              Building a foundation
+              <br />
+              in <span>cybersecurity.</span>
+            </h2>
+          </div>
+          <div className="profile-copy">
+            <p className="profile-lead">
+              I am a Computer Science Engineering graduate targeting an
+              entry-level L1 SOC Analyst / Cybersecurity Analyst role.
+            </p>
+            <p>
+              I currently work at Wipro as an Associate in project compliance
+              management. My previous experience includes software development
+              and computer science instruction.
+            </p>
+            <p>
+              My hands-on practice includes Python-based SSH brute-force log
+              analysis, Wireshark-based SMTP / PCAP investigation and
+              PowerShell-based Windows security baseline auditing.
+            </p>
+            <div className="profile-tags">
+              <span>LOG ANALYSIS</span>
+              <span>NETWORK INVESTIGATION</span>
+              <span>SECURITY AUDITING</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="skills-section section page-shell" id="skills">
+        <div className="section-label">
+          <span>02 / SKILLS</span>
+          <i />
+          <span>CORE KNOWLEDGE & TOOLS</span>
+        </div>
+        <div className="section-intro">
+          <h2>
+            Technical <span>toolkit.</span>
+          </h2>
+          <p>Skills and knowledge areas listed in my professional profile.</p>
+        </div>
+        <div className="skills-grid">
+          {skillGroups.map((group) => (
+            <article className="skill-card" key={group.number}>
+              <div className="skill-card-head">
+                <span>{group.number}</span>
+                <span className="skill-symbol">+</span>
+              </div>
+              <h3>{group.title}</h3>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item}>
+                    <span className="skill-bullet" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="projects-section section page-shell" id="projects">
+        <div className="section-label">
+          <span>03 / SELECTED WORK</span>
+          <i />
+          <span>CYBERSECURITY PROJECTS</span>
+        </div>
+        <div className="section-intro projects-intro">
+          <h2>
+            Practice into
+            <br />
+            <span>projects.</span>
+          </h2>
+          <p>
+            Hands-on work covering authentication-log analysis, network traffic
+            investigation and Windows security configuration review.
+          </p>
+        </div>
+
+        <div className="project-filters" aria-label="Filter projects">
+          {[
+            'ALL',
+            'LOG ANALYSIS',
+            'NETWORK INVESTIGATION',
+            'WINDOWS SECURITY',
+          ].map((item) => (
+            <button
+              key={item}
+              type="button"
+              className={filter === item ? 'filter-active' : ''}
+              onClick={() => setFilter(item)}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+
+        <div className="project-list">
+          {visibleProjects.map((project) => (
+            <article className="project-card" key={project.number}>
+              <div className="project-number">{project.number}</div>
+              <div className="project-content">
+                <p className="project-category">{project.category}</p>
+                <h3>{project.title}</h3>
+                <p className="project-description">{project.description}</p>
+                <div className="project-tools">
+                  {project.tools.map((tool) => (
+                    <span key={tool}>{tool}</span>
+                  ))}
+                </div>
+              </div>
+              <a
+                className="project-open"
+                href={project.link}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`View ${project.title} on GitHub`}
+              >
+                <span>VIEW ON GITHUB</span>
+                <b>↗</b>
+              </a>
+            </article>
+          ))}
+        </div>
+        <a
+          className="github-link"
+          href="https://github.com/prachisable"
+          target="_blank"
+          rel="noreferrer"
+        >
+          VIEW GITHUB PROFILE ↗
+        </a>
+      </section>
+
+      <section
+        className="experience-section section page-shell"
+        id="experience"
+      >
+        <div className="section-label">
+          <span>04 / EXPERIENCE</span>
+          <i />
+          <span>PROFESSIONAL JOURNEY</span>
+        </div>
+        <div className="section-intro">
+          <h2>
+            Experience & <span>work.</span>
+          </h2>
+          <p>
+            Professional experience across project compliance, software
+            development, computer science instruction and web development.
+          </p>
+        </div>
+        <div className="experience-list">
+          {experience.map((item, index) => (
+            <article className="experience-item" key={item.company}>
+              <div className="experience-index">
+                {String(index + 1).padStart(2, '0')}
+              </div>
+              <div className="experience-main">
+                <p className="experience-period">{item.period}</p>
+                <h3>{item.role}</h3>
+                <p className="experience-company">{item.company}</p>
+                <p className="experience-detail">{item.detail}</p>
+              </div>
+              {index === 0 && <span className="current-label">CURRENT</span>}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="academic-section section page-shell">
+        <div className="section-label">
+          <span>05 / ACADEMIC WORK</span>
+          <i />
+          <span>ACADEMIC PROJECTS</span>
+        </div>
+        <div className="academic-grid">
+          {academicProjects.map((project, index) => (
+            <article className="academic-card" key={project.title}>
+              <span>ACADEMIC PROJECT / 0{index + 1}</span>
+              <h3>{project.title}</h3>
+              <p>{project.detail}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="education-section section page-shell" id="education">
+        <div className="section-label">
+          <span>06 / EDUCATION</span>
+          <i />
+          <span>ACADEMIC QUALIFICATIONS</span>
+        </div>
+        <div className="education-grid">
+          <article className="education-card">
+            <span>2019 — 2022</span>
+            <h3>B.Tech</h3>
+            <p>Computer Science Engineering</p>
+            <strong>DBATU · First Class with Distinction</strong>
+          </article>
+          <article className="education-card">
+            <span>2017 — 2019</span>
+            <h3>Diploma</h3>
+            <p>Computer Engineering</p>
+            <strong>First Class with Distinction</strong>
+          </article>
+        </div>
+      </section>
+
+      <section className="contact-section section page-shell" id="contact">
+        <div className="section-label">
+          <span>07 / CONTACT</span>
+          <i />
+          <span>GET IN TOUCH</span>
+        </div>
+        <p className="overline">CONNECT WITH ME</p>
+        <h2>
+          Let&apos;s connect
+          <br />
+          <span>professionally.</span>
+        </h2>
+        <p className="contact-note">
+          For opportunities and professional conversations.
+        </p>
+        <a className="contact-email" href="mailto:sabaleprachi16@gmail.com">
+          sabaleprachi16@gmail.com <span>↗</span>
+        </a>
+        <div className="contact-links">
+          <a
+            href="https://www.linkedin.com/in/prachi-sabale-8b07901b9"
+            target="_blank"
+            rel="noreferrer"
+          >
+            LINKEDIN ↗
+          </a>
+          <a
+            href="https://github.com/prachisable"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GITHUB ↗
+          </a>
+          <a href="mailto:sabaleprachi16@gmail.com">EMAIL ↗</a>
+        </div>
+      </section>
+
+      <footer className="footer page-shell">
+        <a className="wordmark" href="#home">
+          PS<span>.</span>
+        </a>
+        <span>PRACHI SABLE · SOC ANALYST (L1) PORTFOLIO</span>
+        <a href="#home">BACK TO TOP ↑</a>
+      </footer>
+    </main>
   );
 }
