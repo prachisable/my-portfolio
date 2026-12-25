@@ -169,11 +169,13 @@ const academicProjects = [
   },
 ];
 
+
 const navigation = [
   ['home', 'Home'],
   ['profile', 'Profile'],
   ['skills', 'Skills'],
   ['projects', 'Projects'],
+  ['courses', 'Courses'],
   ['experience', 'Experience'],
   ['education', 'Education'],
   ['contact', 'Contact'],
@@ -442,23 +444,29 @@ export default function Home() {
         </a>
       </section>
 
-<section id="courses" className="section-wrap reveal">
-  <div className="section-kicker">CONTINUOUS LEARNING</div>
+<section className="courses-section section page-shell" id="courses">
+  <div className="section-label">
+    <span>04 / CERTIFICATIONS</span>
+    <i />
+    <span>PROFESSIONAL LEARNING</span>
+  </div>
 
-  <div className="section-heading">
-    <h2>Certifications & Courses</h2>
+  <div className="section-intro">
+    <h2>
+      Knowledge & <span>certifications.</span>
+    </h2>
     <p>
-      Professional learning in cybersecurity, information security,
+      Continuous learning across cybersecurity, ethical hacking,
       penetration testing and security governance.
     </p>
   </div>
 
   <div className="courses-grid">
     {courses.map((course, index) => (
-      <div className="course-card" key={index}>
-        <span className="course-number">
-          {String(index + 1).padStart(2, "0")}
-        </span>
+      <article className="course-card" key={course.title + course.provider}>
+        <div className="course-number">
+          {String(index + 1).padStart(2, '0')}
+        </div>
 
         <div className="course-content">
           <h3>{course.title}</h3>
@@ -466,8 +474,11 @@ export default function Home() {
           <span className="course-category">
             {course.category}
           </span>
+          <span className="course-status">
+            COMPLETED
+          </span>
         </div>
-      </div>
+      </article>
     ))}
   </div>
 </section>
