@@ -2,6 +2,44 @@
 
 import { useState } from 'react';
 
+const courses = [
+  {
+    title: "Security Management and Governance",
+    provider: "Accenture",
+    category: "GRC & Security Governance",
+  },
+  {
+    title: "ISO 27001",
+    provider: "The Art of Service",
+    category: "Information Security",
+  },
+  {
+    title: "NIST Cybersecurity Framework (CSF) 2.0",
+    provider: "The Art of Service",
+    category: "GRC & Risk Management",
+  },
+  {
+    title: "Ethical Hacking",
+    provider: "Simplilearn",
+    category: "Ethical Hacking",
+  },
+  {
+    title: "Introduction to Penetration Testing",
+    provider: "Centri",
+    category: "Penetration Testing",
+  },
+  {
+    title: "Penetration Testing",
+    provider: "Simplilearn",
+    category: "Penetration Testing",
+  },
+  {
+    title: "Security Governance at Scale",
+    provider: "FutureLearn / AWS",
+    category: "Cloud Security Governance",
+  },
+];
+
 const projects = [
   {
     number: '01',
