@@ -442,6 +442,36 @@ export default function Home() {
         </a>
       </section>
 
+<section id="courses" className="section-wrap reveal">
+  <div className="section-kicker">CONTINUOUS LEARNING</div>
+
+  <div className="section-heading">
+    <h2>Certifications & Courses</h2>
+    <p>
+      Professional learning in cybersecurity, information security,
+      penetration testing and security governance.
+    </p>
+  </div>
+
+  <div className="courses-grid">
+    {courses.map((course, index) => (
+      <div className="course-card" key={index}>
+        <span className="course-number">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+
+        <div className="course-content">
+          <h3>{course.title}</h3>
+          <p className="course-provider">{course.provider}</p>
+          <span className="course-category">
+            {course.category}
+          </span>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
       <section
         className="experience-section section page-shell"
         id="experience"
