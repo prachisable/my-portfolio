@@ -1476,3 +1476,100 @@ html {
     padding-bottom: 45px;
   }
 }
+
+
+/* ======================================
+   COURSES & CERTIFICATIONS
+====================================== */
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.course-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  min-width: 0;
+}
+
+.course-card:hover {
+  border-color: rgba(101, 229, 207, 0.5);
+  transform: translateY(-3px);
+}
+
+.course-number {
+  flex: 0 0 auto;
+  color: var(--accent);
+  font: 11px var(--mono);
+  padding-top: 3px;
+}
+
+.course-content {
+  min-width: 0;
+}
+
+.course-content h3 {
+  font: 600 17px var(--display);
+  line-height: 1.4;
+  margin: 0 0 9px;
+}
+
+.course-provider {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 0 13px;
+}
+
+.course-category {
+  display: inline-block;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  padding: 5px 8px;
+  font: 9px var(--mono);
+  margin-right: 8px;
+}
+
+.course-status {
+  display: inline-block;
+  color: var(--muted);
+  font: 9px var(--mono);
+  letter-spacing: 0.07em;
+}
+
+/* Courses responsive layout */
+@media (max-width: 760px) {
+  .courses-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .course-card {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .course-content h3 {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .course-card {
+    padding: 15px;
+  }
+
+  .course-category,
+  .course-status {
+    font-size: 8px;
+  }
+}
+
